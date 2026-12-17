@@ -1,0 +1,8 @@
+0.7
+2020.2
+Mar 19 2026
+13:48:41
+/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.sim/sim_1/behav/xsim/glbl.v,1762536278,verilog,,,,glbl,,,,,,,,
+/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/butterfly.v,1797436613,verilog,,/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/operation.v,,butterfly,,,../../../../../../../../tools/Xilinx/2025.2.1/data/rsb/busdef,,,,,
+/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/operation.v,1797436640,verilog,,/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/tb_butterfly.v,,mod_add;mod_sub;mul_pow2;reduce,,,../../../../../../../../tools/Xilinx/2025.2.1/data/rsb/busdef,,,,,
+/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/tb_butterfly.v,1797436707,verilog,,,,tb_butterfly,,,../../../../../../../../tools/Xilinx/2025.2.1/data/rsb/busdef,,,,,

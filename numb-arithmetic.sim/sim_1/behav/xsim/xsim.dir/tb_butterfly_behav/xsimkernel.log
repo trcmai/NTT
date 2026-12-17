@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_butterfly_behav/xsimk -simmode gui -wdb tb_butterfly_behav.wdb -simrunnum 0 -socket 52939
+Design successfully loaded
+Design Loading Memory Usage: 199356 KB (Peak: 199356 KB)
+Design Loading CPU Usage: 1050 ms
+Simulation completed
+Simulation Memory Usage: 281092 KB (Peak: 338624 KB)
+Simulation CPU Usage: 6790 ms
