@@ -12,17 +12,18 @@ and comparison in used resources and speed between them.
 The chosen modulo for this project is $q = 2^{2^4} + 1 = 65537$ (5th Fermat prime). 
 Choosing $q$ to be a large Fermat prime will make the modulo operation to be shift-based operation instead of expensive division. 
 
-Since $q = 2^{16} + 1$, we have:    
-$$
-\begin{align*}
-& \ 2^{16} \equiv -1 \pmod q \\
-\Rightarrow & \ 2^{32} \equiv 1 \pmod q \\
-\Rightarrow & \  \mathrm{ord}_{q}(2) \mid 32 \\
-\Leftrightarrow & \ \mathrm{ord}_{q}(2) \in \{1,2,4,8,16,32\} \\
-\end{align*}
-$$
+Since $q = 2^{16} + 1$, we have:
 
-Suppose $\mathrm{ord}_{q}(2) = d$ with $d \mid 16$. Then $2^{16} \equiv 1 \pmod q$, which is contradiction. Thus $\mathrm{ord}_{q}(2) = 32$. 
+```math
+\begin{align*}
+& 2^{16} \equiv -1 \pmod q \\
+\Rightarrow\ & 2^{32} \equiv 1 \pmod q \\
+\Rightarrow\ & \mathrm{ord}_{q}(2) \mid 32 \\
+\Leftrightarrow\ & \mathrm{ord}_{q}(2) \in \{1,2,4,8,16,32\}
+\end{align*}
+```
+
+Suppose $`\mathrm{ord}_{q}(2) = d`$ with $d \mid 16$. Then $2^{16} \equiv 1 \pmod q$, which is a contradiction. Thus $`\mathrm{ord}_{q}(2) = 32`$.
 
 For $N \mid 32$, let  $\omega_N = 2^{\frac{32}{N}}$. 
 Then $\omega_N^N = 2^{32} \equiv 1 \pmod q$, and for $0 < m < N$, we have $\omega_N^m = 2^{\frac{32m}{N}}$ with $0 < \frac{32m}{N} < 32$, hence $2^{\frac{32m}{N}} \not \equiv 1 \pmod q$. 
@@ -32,6 +33,7 @@ In modulo $q$, the result transformation can be up to $q-1$ points long, but sin
 # Implementation details 
 
 Let $A$ be the number of butterfly cores we used and $T$ be the number of cycles for one transformation. For every archicture, we always have: 
+
 $$
 A \cdot T \geq \frac{N}{2} \log_2{N}
 $$
