@@ -1,0 +1,7 @@
+0.7
+2020.2
+Mar 19 2026
+13:48:41
+/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/butterfly.v,1797436613,verilog,,/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/ntt_pipeline.v,,butterfly,,,,,,,,
+/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/ntt_pipeline.v,1797484673,verilog,,,,ntt_pipe,,,,,,,,
+/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/operation.v,1797436640,verilog,,/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/butterfly.v,,mod_add;mod_sub;mul_pow2;reduce,,,,,,,,

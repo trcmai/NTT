@@ -1,0 +1,1 @@
+"work.ntt_pipe" -generic_top "N=16" -dll -s "ntt_pipe_N16" 
