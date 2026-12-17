@@ -1,5 +1,0 @@
-Time resolution is 1 ps
-butterfly: 0 errors
-ALL TESTS PASSED
-$finish called at time : 500 us : File "/home/trcmai/numb-theo-proj/numb-arithmetic/numb-arithmetic.srcs/sources_1/new/tb_butterfly.v" Line 39
-INFO: xsimkernel Simulation Memory Usage: 281092 KB (Peak: 338624 KB), Simulation CPU Usage: 6790 ms
