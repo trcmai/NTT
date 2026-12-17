@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module ntt#(parameter N = 8)(
+module ntt_unpipe#(parameter N = 8)(
     input wire [N*17 - 1 : 0] x, 
     output wire [N*17 - 1 : 0] f
 );
@@ -24,18 +24,19 @@ generate
     end
 endgenerate
 
-//log2N layer computation
+//log2N layer computation, fully unroll
 wire [(LG_N+1)*N*17-1:0] st;
+assign st[N*17-1:0] = y;
 generate 
 for(len = 0;len < LG_N;len = len + 1) begin: ntt_lay
     localparam LEN = 2 << len;
-    for(i = 0;i < LEN;i = i + len) begin: ntt_blk 
+    for(i = 0;i < N;i = i + LEN) begin: ntt_blk 
         for(k = 0;k < LEN/2;k = k + 1) begin: ntt_idx 
-            butterfly#(.S((32/len) * k)) u_bf(
-                .u(y[(len * N + i + k)*17 +: 17]),
-                .v(y[(len * N + i + k + len/2)*17 +: 17]),
-                .top(st[(len * N + i + k)*17 +: 17]),
-                .bot(st[(len * N + i + k + len/2)*17 +: 17])
+            butterfly#(.S((32/LEN) * k)) u_bf(
+                .u(st[(len * N + i + k)*17 +: 17]),
+                .v(st[(len * N + i + k + LEN/2)*17 +: 17]),
+                .top(st[((len+1) * N + i + k)*17 +: 17]),
+                .bot(st[((len+1) * N + i + k + LEN/2)*17 +: 17])
             );
         end
     end

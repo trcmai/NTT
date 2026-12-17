@@ -1,8 +1,11 @@
 `timescale 1ns / 1ps
 
-module ntt#(parameter N = 8)(
+module ntt_pipe#(parameter N = 8)(
+    input wire i_clk,i_rst,i_valid,
+
     input wire [N*17 - 1 : 0] x, 
-    output wire [N*17 - 1 : 0] f
+    output wire [N*17 - 1 : 0] f,
+    output wire o_valid
 );
 localparam LG_N = $clog2(N);
 
@@ -26,15 +29,17 @@ endgenerate
 
 //log2N layer computation, fully unroll
 wire [(LG_N+1)*N*17-1:0] st;
+reg  [(LG_N+1)*N*17-1:0] reg_st;
 assign st[N*17-1:0] = y;
+
 generate 
 for(len = 0;len < LG_N;len = len + 1) begin: ntt_lay
     localparam LEN = 2 << len;
     for(i = 0;i < N;i = i + LEN) begin: ntt_blk 
         for(k = 0;k < LEN/2;k = k + 1) begin: ntt_idx 
             butterfly#(.S((32/LEN) * k)) u_bf(
-                .u(st[(len * N + i + k)*17 +: 17]),
-                .v(st[(len * N + i + k + LEN/2)*17 +: 17]),
+                .u(reg_st[(len * N + i + k)*17 +: 17]),
+                .v(reg_st[(len * N + i + k + LEN/2)*17 +: 17]),
                 .top(st[((len+1) * N + i + k)*17 +: 17]),
                 .bot(st[((len+1) * N + i + k + LEN/2)*17 +: 17])
             );
@@ -43,6 +48,16 @@ for(len = 0;len < LG_N;len = len + 1) begin: ntt_lay
 end
 endgenerate 
 
-assign f = st[LG_N*N*17 +: N*17];
+reg [LG_N:0] vld;
+always @(posedge i_clk) begin 
+    if(i_rst) 
+        vld <= 0;
+    else 
+        vld <= (vld<<1) | i_valid;
+    reg_st <= st;
+end
+
+assign f = reg_st[LG_N*N*17 +: N*17];
+assign o_valid = vld[LG_N];
 
 endmodule
