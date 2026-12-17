@@ -2,7 +2,7 @@
 
 # What is this 
 Implementations of "shift-only" NTT (Number Theoretic Transform): 
-- Fully parallel (done) 
+- Fully parallel (pipe vs unpipe) (done) 
 - Stage-folded (planned)
 - SDF (planned)
 
