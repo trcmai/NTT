@@ -69,7 +69,7 @@ for lg in [0, LG_N-1]:
 ```
 
 Every stage performs $\frac{N}{2}$ butterflies, making the whole transform $\frac{N}{2}\log_2 N$ butterfly operations. 
-Because $w_{len}^k = 2^S$ with $S = \frac{32}{N}k$, calculating $w_{len}^k \cdot v$ only requires shifting operation.  
+Because $w_{len}^k = 2^S$ with $S = \frac{32}{len}k$, calculating $w_{len}^k \cdot v$ only requires shifting operation.  
 
 ### Fully parallel 
 For this version, every butterfly operation (computing (top,bot) pairs) gets its own butterfly core, so $A = \frac{N}{2}\log_2 N$ cores. 

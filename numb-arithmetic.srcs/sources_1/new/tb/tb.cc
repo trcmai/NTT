@@ -4,7 +4,6 @@ using namespace std;
 #include "ntt.h"
 #include "xsi_loader.h"
 
-constexpr uint32_t DATA_MASK = 0x1FFFFu; // 17-bit mask
 constexpr int      HALF_CLK  = 5000;     // time scale for 1ns/1ps
 constexpr int LIM                = 20;
 using sdata = s_xsi_vlog_logicval;
@@ -120,6 +119,7 @@ int main(int argc, char** argv){
         return 1;
     }
     int N = atoi(argv[1]);
+    int tot_errors = 0;
     try{
         Xsi::Loader loader(argv[2], "libxv_simulator_kernel.so");
         s_xsi_setup_info info;
@@ -141,10 +141,15 @@ int main(int argc, char** argv){
         sim_tb.put(rst_port,1);
         for(int i = 0;i < 5;++i) sim_tb.tick(clk_port);
         sim_tb.put(rst_port,0);
+        if(sim_tb.get(ovalid_port,1) != 0){
+            cout<<"cooked"<<endl;
+            tot_errors++;
+        }
         cout<<(sim_tb.get(ovalid_port,1) == 0 ? "reset worked" : "cooked")<<endl; 
 
         //Testing 
         for(int t = 0;t < 100;++t){
+            int errors = 0;
             vector<uint64_t>xv(N);
             for(auto &v : xv) v = (uint64_t)dist(rng);
 
@@ -161,13 +166,13 @@ int main(int argc, char** argv){
             int LG_N =  __builtin_ctz(N);
             if(cnt != LG_N + 1){
                 cout<<"latency mismatched"<<endl;
+                tot_errors++;
                 break;
             }
 
             vector<uint64_t>res = sim_tb.get_bus(f_port,N,17);
             vector<int64_t>ref = ntt(vector<int64_t>(xv.begin(),xv.end()),false);
         
-            int errors = 0;
             for(int i = 0;i < N;++i){
                 if(res[i] != (uint64_t)ref[i]){ 
                     ++errors;
@@ -175,11 +180,12 @@ int main(int argc, char** argv){
                 }
             }
             if(errors > 0) cout<<errors<<endl;
-            else cout<<"Everything worked !!"<<endl;
-            return errors ? 1 : 0;
+            tot_errors += errors;
         }
+        cout<<"# errors: "<<tot_errors<<endl;       
     }  catch(exception& e){
         cerr << "error: " << e.what() << endl;
         return 1;
     }
+    return (tot_errors > 0);
 }

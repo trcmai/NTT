@@ -1,1 +1,0 @@
-"work.ntt_fold" -generic_top "N=8" -dll -s "ntt_fold_N8" 
