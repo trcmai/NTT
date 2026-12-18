@@ -85,7 +85,7 @@ $$
 S = \sum_{i < lg} b[i] \cdot 2^{3-i}
 $$
 
-Because of this, the upper bound for $S$ will be always $S < 2^3 + 2^2 + 2^1 + 2^0 = 15$. 
+Because of this, the upper bound for $S$ will be always $S \leq 2^3 + 2^2 + 2^1 + 2^0 = 15$. 
 
 The below diagram shows the butterfly operations for $N = 8$ of this version. 
 ![Constant-geometry](docs/butterfly_cg_N8.svg)
