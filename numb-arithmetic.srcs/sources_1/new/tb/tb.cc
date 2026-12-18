@@ -175,6 +175,8 @@ int main(int argc, char** argv){
                 }
             }
             if(errors > 0) cout<<errors<<endl;
+            else cout<<"Everything worked !!"<<endl;
+            return errors ? 1 : 0;
         }
     }  catch(exception& e){
         cerr << "error: " << e.what() << endl;

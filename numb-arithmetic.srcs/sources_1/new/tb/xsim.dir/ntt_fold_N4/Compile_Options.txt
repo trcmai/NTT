@@ -1,0 +1,1 @@
+"work.ntt_fold" -generic_top "N=4" -dll -s "ntt_fold_N4" 
