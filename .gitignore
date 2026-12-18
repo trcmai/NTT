@@ -8,5 +8,12 @@
 *.jou
 *.log
 *.str
-bad_apple_misc/*.raw
-bad_apple_misc/*.mp4
+xsim.dir/
+.Xil/
+*.log
+*.jou
+*.pb
+*.wdb
+*.str
+webtalk*
+tb/tb
