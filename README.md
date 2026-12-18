@@ -80,9 +80,11 @@ The below diagram shows the butterfly operations for $N = 8$ of this version.
 
 ### Stage-folded 
 Because the number of butterfly operation for each stage is the same ($N/2$), the idea for this version is that we can reuse the butterfly cores from previous stage to this stage, making $A = \frac{N}{2}$. Thus, instead of in-place indexing like the previous version, this version uses the constant-geometry ordering: core $b$ always reads index $b$ and $b + N/2$ and writes in index $2b$ and $2b+1$. This rule fixed $S$ to be constant for each core and be: 
+
 $$
 S = \sum_{i < lg} b[i] \cdot 2^{3-i}
 $$
+
 Because of this, the upper bound for $S$ will be always $S < 2^3 + 2^2 + 2^1 + 2^0 = 15$. 
 
 The below diagram shows the butterfly operations for $N = 8$ of this version. 
