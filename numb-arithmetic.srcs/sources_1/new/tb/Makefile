@@ -11,7 +11,7 @@ CXXFLAGS = -std=c++17 -O2 -I$(VIVADO)/data/xsim/include
 
 all: run
 
-$(TB): tb.cc ntt.h xsi_loader.cpp xsi_loader.h xsi_shared_lib.h
+$(TB): tb.cc ntt.h xsi_loader.cpp xsi_loader.h xsi_shared_lib.h sim.hpp
 	g++ $(CXXFLAGS) tb.cc xsi_loader.cpp -ldl -o $(TB)
 
 $(DLL): $(RTL)

@@ -4,7 +4,7 @@
 Implementations of "shift-only" NTT (Number Theoretic Transform): 
 - Fully parallel (pipe vs unpipe) (done) 
 - Stage-folded (done)
-- SDF (planned)
+- SDF (pipe vs unpipe) (planned)
 
 and comparison in used resources and speed between them. 
 
@@ -71,7 +71,7 @@ for lg in [0, LG_N-1]:
 Every stage performs $\frac{N}{2}$ butterflies, making the whole transform $\frac{N}{2}\log_2 N$ butterfly operations. 
 Because $w_{len}^k = 2^S$ with $S = \frac{32}{len}k$, calculating $w_{len}^k \cdot v$ only requires shifting operation.  
 
-### Fully parallel 
+### Fully parallel
 For this version, every butterfly operation (computing (top,bot) pairs) gets its own butterfly core, so $A = \frac{N}{2}\log_2 N$ cores. 
 For pipelining, a register is implemented after each stage. A new transform can be performed every cycle with latency of $\log_2 N + 1$ cycles. 
 The below diagram shows the butterfly operations for $N = 8$ of this version. 
@@ -89,6 +89,32 @@ Because of this, the upper bound for $S$ will be always $S \leq 2^3 + 2^2 + 2^1 
 
 The below diagram shows the butterfly operations for $N = 8$ of this version. 
 ![Constant-geometry](docs/butterfly_cg_N8.svg)
+
+### SDF (DIF)
+Instead of splitting the input indices (DIT), this version uses the DIF decomposition: it splits the output indices into even and odd, which moves the rotation after the subtraction. The butterfly operation becomes:
+
+$$
+\begin{align*}
+\mathrm{top} &= u + v \\
+\mathrm{bot} &= (u - v)\, w_{len}^k
+\end{align*}
+$$
+
+In this version, each stage has one butterfly core, reused over time within that stage, making $A = \log_2 N$.
+The wiring rule for the butterfly core of stage $lg$ is:
+
+$$
+(u, v) = (x[i],\; x[i + D]) \;\rightarrow\; (\mathrm{top}, \mathrm{bot}) = (y[i],\; y[i + D]), \qquad D = 2^{\log_2 N - 1 - lg}
+$$
+
+for every $i$ whose bit $\log_2 D$ is $0$. Define $len = 2D$ (the block length, which shrinks every stage) and $k = i \bmod D$; then $w_{len}^k = 2^S$ with $S = \frac{32}{len}k = 2^{4 - \log_2 D}\,k < 16$.
+
+Because the input is sent as a data stream (one sample per cycle) and not as a whole vector, each stage has a queue of $D$ words (implemented as a ring buffer). It stores $x[i]$ until its partner $x[i + D]$ arrives, and then the $\mathrm{bot}$ result until its turn to be output.
+
+The output comes out in bit-reversed order, $f[m] = X_{rev(m)}$. The first output appears after $N - 1$ samples, and the last frame needs $N - 1$ extra samples to be flushed out. Since each butterfly only computes during half of the cycles, $A \cdot T = N \log_2 N$, twice the minimum.
+
+The below diagram shows the butterfly operations for $N = 8$ of this version.
+![SDF](docs/butterfly_sdf_N8.svg)
 
 # AI assistance
 Claude (Anthropic) was used for code review, debugging, build scripts, diagrams and README drafting. All RTL and testbench code was written or rewritten by me and verified against the C++ reference model."

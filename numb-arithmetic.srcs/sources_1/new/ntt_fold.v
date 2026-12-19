@@ -1,40 +1,6 @@
 `timescale 1ns / 1ps
 
-module mul_pow2_fold#(parameter [16:0] q = 17'd65537)(
-    input wire[16:0] x, 
-    input wire[3:0] S,//S is guaranteed to be less than 16
-    output wire[16:0] res
-);
-
-    function [16:0] reduce_f;
-        input [31:0] v;
-        reg [16:0] tmp;
-            begin
-                tmp = v[15:0] - v[31:16];
-                reduce_f = (v[15:0] < v[31:16]) ? tmp + q : tmp;
-            end
-    endfunction
-
-    wire [31:0] shifted = {15'd0, x} << S;
-    wire [16:0] r = reduce_f(shifted);
-    assign res = r;
-endmodule
-
-module butterfly_fold#(parameter [16:0] q = 17'd65537)(
-    input wire [16:0] u,v,
-    input wire [3:0] S,
-    output wire [16:0] top,bot
-);
-
-wire[16:0] t; 
-mul_pow2_fold #(.q(q)) bf_inst(
-    .x(v),.S(S),.res(t)
-);
-mod_add #(.q(q)) bfa_inst(.a(u),.b(t),.res(top));
-mod_sub #(.q(q)) bfs_inst(.a(u),.b(t),.res(bot));
-
-endmodule 
-
+ 
 module ntt_fold#(parameter N = 8)(
     input wire i_clk,i_rst,i_valid,
     input wire[N*17 - 1 : 0] x, 
