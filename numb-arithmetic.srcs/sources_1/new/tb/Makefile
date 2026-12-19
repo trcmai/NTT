@@ -1,3 +1,4 @@
+XSI_EX = $(VIVADO)/examples/xsim/verilog/xsi/counter
 VIVADO  ?= /tools/Xilinx/2025.2.1/Vivado
 N       ?= 8
 TOP     ?= ntt_pipe
@@ -6,6 +7,8 @@ SNAP     = $(TOP)_N$(N)
 DLL      = xsim.dir/$(SNAP)/xsimk.so
 TB       = tb
 CXXFLAGS = -std=c++17 -O2 -I$(VIVADO)/data/xsim/include
+
+
 
 .PHONY: all run test clean
 
@@ -26,3 +29,6 @@ test: $(TB)
 
 clean:
 	rm -rf xsim.dir $(TB) *.log *.jou *.pb
+
+xsi_loader.cpp xsi_loader.h xsi_shared_lib.h:
+	cp $(XSI_EX)/$@ .

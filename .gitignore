@@ -16,3 +16,6 @@ webtalk*
 **/tb/tb
 **/tb/output
 **/tb/xsi.h
+**/tb/xsi_loader.cpp
+**/tb/xsi_loader.h
+**/tb/xsi_shared_lib.h
